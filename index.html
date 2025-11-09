@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+cursor: pointer;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+<div id="cards-container"></div>
+
+<script>
+// Reusable Card Component
+function Card(title, price, features, buttonText = 'Start Trial') {
+  const card = document.createElement('div');
+  card.className = 'pricing';
+  
+  const titleElement = document.createElement('h2');
+  titleElement.className = 'title';
+  titleElement.textContent = title;
+  
+  const priceElement = document.createElement('p');
+  priceElement.className = 'price';
+  priceElement.textContent = price;
+  
+  const featuresList = document.createElement('ul');
+  featuresList.className = 'features';
+  
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    featuresList.appendChild(li);
+  });
+  
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.textContent = buttonText;
+  
+  card.appendChild(titleElement);
+  card.appendChild(priceElement);
+  card.appendChild(featuresList);
+  card.appendChild(button);
+  
+  return card;
+}
+
+// Usage: Create cards
+const container = document.getElementById('cards-container');
+
+// Example: Basic Plan
+const basicCard = Card(
+  'Basic Plan',
+  '$9.99 /month',
+  ['1 GB Storage', 'Basic Support', 'All Core Features'],
+  'Start Trial'
+);
+container.appendChild(basicCard);
+
+// Example: You can easily create more cards
+// const proCard = Card(
+//   'Pro Plan',
+//   '$19.99 /month',
+//   ['10 GB Storage', 'Priority Support', 'Advanced Features', 'API Access'],
+//   'Get Started'
+// );
+// container.appendChild(proCard);
+</script>
+
+</body>
+</html>
